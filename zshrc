@@ -145,7 +145,11 @@ alias hc='hyprctl clients'
 alias hr='hyprctl reload'
 alias hra='hyprctl reload-all'
 
-if command -v eza >/dev/null 2>&1; then
+if command -v nls >/dev/null 2>&1; then
+    alias ls='nls'
+    alias ll='nls -la'
+    alias la='nls -a'
+elif command -v eza >/dev/null 2>&1; then
     alias ls='eza --color=always'
     alias ll='eza -la --color=always'
     alias la='eza -a --color=always'
@@ -166,6 +170,7 @@ alias h='history'
 alias j='jobs'
 alias c='clear'
 alias cat='bat'
+alias kill='pkill -9 '
 
 # Programs
 alias y='yazi'
