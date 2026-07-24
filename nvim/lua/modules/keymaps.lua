@@ -11,7 +11,13 @@ vim.keymap.set("n", "<leader>so", "<cmd>so %<cr>", { desc = "Source file" })
 vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", { desc = "Restart nvim" })
 
 -- File explorer
-vim.keymap.set("n", "<leader>e", "<cmd>Yazi<cr>", { desc = "File explorer" })
+vim.keymap.set("n", "<leader>e", function()
+	local mini_files = require("mini.files")
+	if not mini_files.close() then
+		local path = vim.api.nvim_buf_get_name(0)
+		mini_files.open(path ~= "" and path or vim.fn.getcwd())
+	end
+end, { desc = "File explorer" })
 
 -- Git
 vim.keymap.set("n", "<leader>gg", function()

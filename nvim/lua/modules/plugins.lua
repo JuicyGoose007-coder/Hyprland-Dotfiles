@@ -7,11 +7,6 @@ require("ibl").setup({
 	scope = { enabled = true },
 })
 
--- File explorer
-require("yazi").setup({
-	view_options = { show_hidden = true },
-})
-
 -- Undotree
 require("undotree").setup()
 

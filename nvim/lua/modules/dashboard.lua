@@ -57,7 +57,9 @@ require("dashboard").setup({
 			{
 				desc = "  Explorer",
 				group = "DashboardShortCut",
-				action = "Yazi",
+				action = function()
+					require("mini.files").open(vim.fn.getcwd())
+				end,
 				key = "e",
 			},
 			{
